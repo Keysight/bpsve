@@ -1,5 +1,5 @@
 module "App" {
-	source = "git::https://github.com/Keysight/terraform-aws-module-bps-app.git?ref=26.1.0"
+	source = "git::https://github.com/Keysight/terraform-aws-module-bps-app.git?ref=26.6.0"
 	Eth0SecurityGroupId = module.Vpc.Public1SecurityGroup.id
 	Eth0SubnetId = module.Vpc.Public1Subnet.id
 	InstanceType = local.AppInstanceType
@@ -15,7 +15,7 @@ module "App" {
 }
 
 module "Agents1" {
-	source = "git::https://github.com/Keysight/terraform-aws-module-bps-agent.git?ref=26.1.0"
+	source = "git::https://github.com/Keysight/terraform-aws-module-bps-agent.git?ref=26.6.1"
 	for_each = local.agents_first_half
 	Eth0PrivateIpAddress = each.value.Eth0PrivateIpAddress
 	Eth0SecurityGroupId = module.Vpc.Public1SecurityGroup.id
@@ -40,7 +40,7 @@ module "Agents1" {
 }
 
 module "Agents2" {
-	source = "git::https://github.com/Keysight/terraform-aws-module-bps-agent.git?ref=26.1.0"
+	source = "git::https://github.com/Keysight/terraform-aws-module-bps-agent.git?ref=26.6.1"
 	for_each = local.agents_second_half
 	Eth0PrivateIpAddress = each.value.Eth0PrivateIpAddress
 	Eth0SecurityGroupId = module.Vpc.Public2SecurityGroup.id
