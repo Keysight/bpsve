@@ -1,5 +1,5 @@
 module "App" {
-	source = "git::https://github.com/Keysight/terraform-azurerm-module-bps-app.git?ref=26.1.0"
+	source = "git::https://github.com/Keysight/terraform-azurerm-module-bps-app.git?ref=26.6.0"
 	Eth0SubnetId = module.Vnet.PublicSubnet.id
 	ResourceGroupLocation = azurerm_resource_group.ResourceGroup.location
 	ResourceGroupName = azurerm_resource_group.ResourceGroup.name
@@ -17,7 +17,7 @@ module "App" {
 }
 
 module "Agents" {
-	source = "git::https://github.com/Keysight/terraform-azurerm-module-bps-agent.git?ref=26.1.0"
+	source = "git::https://github.com/Keysight/terraform-azurerm-module-bps-agent.git?ref=26.6.0"
 	for_each = local.Agents
 	Eth0IpAddress = each.value.Eth0PrivateIpAddress
 	Eth0SubnetId = module.Vnet.PublicSubnet.id

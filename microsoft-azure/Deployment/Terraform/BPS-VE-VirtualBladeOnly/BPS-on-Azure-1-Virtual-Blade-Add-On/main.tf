@@ -1,6 +1,6 @@
 module "Agent1" {
-	source = "git::https://github.com/Keysight/terraform-azurerm-module-bps-agent.git?ref=26.1.0"
-	Eth0IpAddress = local.Agent1Eth0IpAddress
+	source = "git::https://github.com/Keysight/terraform-azurerm-module-bps-agent.git?ref=26.6.0"
+	Eth0IpAddress = local.Agent1Eth0PrivateIpAddress
 	Eth0SubnetId = data.azurerm_subnet.PublicSubnet.id
 	Eth1IpAddresses = local.Agent1Eth1IpAddresses
 	Eth1SubnetId = data.azurerm_subnet.Private1Subnet.id
