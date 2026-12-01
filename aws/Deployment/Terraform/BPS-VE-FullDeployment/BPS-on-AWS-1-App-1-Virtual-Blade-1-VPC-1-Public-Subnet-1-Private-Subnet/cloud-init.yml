@@ -1,4 +1,7 @@
 #cloud-config
+package_upgrade: true
+packages:
+  - curl
 write_files:
   - path: /home/${UserName}/.ssh/${File1Name}
     encoding: base64
