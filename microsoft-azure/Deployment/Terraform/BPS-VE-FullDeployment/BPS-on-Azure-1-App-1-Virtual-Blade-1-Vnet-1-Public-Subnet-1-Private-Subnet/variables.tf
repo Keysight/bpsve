@@ -3,7 +3,7 @@ variable "AgentVmSize" {
 	description = "Category, series and instance specifications associated with the Agent VM"
 	type = string
 	validation {
-		condition = contains([ "Standard_E8_v5", "Standard_E16_v5" ], var.AgentVmSize)
+		condition = contains([ "Standard_E8_v5", "Standard_E16_v5", "Standard_E104i_v5" ], var.AgentVmSize)
 		error_message = <<EOF
 AgentVmSize must be one of the following sizes:
 	Standard_E8_v5, Standard_E16_v5
