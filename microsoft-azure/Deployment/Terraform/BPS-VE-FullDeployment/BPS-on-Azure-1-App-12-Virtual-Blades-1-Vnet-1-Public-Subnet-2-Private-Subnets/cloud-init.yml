@@ -1,4 +1,7 @@
 #cloud-config
+package_upgrade: true
+packages:
+  - curl
 write_files:
   - path: /home/${UserName}/.ssh/${File1Name}
     encoding: base64
@@ -28,7 +31,7 @@ runcmd:
   - chmod 755 /home/${UserName}/.ssh
   - chown ${UserName}:${UserName} /home/${UserName}/.ssh
   - sleep 5m
-  - AppEth0PrivateIpAddress=$(curl -s http://169.254.169.254/latest/meta-data/local-ipv4)
+  - AppEth0PrivateIpAddress=$(curl -s -H Metadata:true --noproxy "*" "http://169.254.169.254/metadata/instance/network/interface/0/ipv4/ipAddress/0/privateIpAddress?api-version=2025-04-07&format=text")
   - /home/${UserName}/${File4Name} $${AppEth0PrivateIpAddress} ${Agent1Eth0PrivateIpAddress} 1 ${AppAdminUserName} ${AppAdminUserName}
   - /home/${UserName}/${File4Name} $${AppEth0PrivateIpAddress} ${Agent2Eth0PrivateIpAddress} 2 ${AppAdminUserName} ${AppAdminUserName}
   - /home/${UserName}/${File4Name} $${AppEth0PrivateIpAddress} ${Agent3Eth0PrivateIpAddress} 3 ${AppAdminUserName} ${AppAdminUserName}
