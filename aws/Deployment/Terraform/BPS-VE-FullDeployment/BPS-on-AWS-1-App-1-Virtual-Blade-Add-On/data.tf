@@ -19,12 +19,20 @@ data "aws_security_group" "PrivateSecurityGroup" {
 		name = "tag:Name"
 		values = [ local.PrivateSecurityGroupName ]
     }
+	filter {
+		name = "tag:Project"
+		values = [ local.UserProjectTag ]
+    }
 }
 
 data "aws_subnet" "PrivateSubnet" {
 	filter {
 		name = "tag:Name"
 		values = [ local.PrivateSubnetName ]
+    }
+	filter {
+		name = "tag:Project"
+		values = [ local.UserProjectTag ]
     }
 }
 
@@ -33,12 +41,20 @@ data "aws_security_group" "PublicSecurityGroup" {
 		name = "tag:Name"
 		values = [ local.PublicSecurityGroupName ]
     }
+	filter {
+		name = "tag:Project"
+		values = [ local.UserProjectTag ]
+    }
 }
 
 data "aws_subnet" "PublicSubnet" {
 	filter {
 		name = "tag:Name"
 		values = [ local.PublicSubnetName ]
+    }
+	filter {
+		name = "tag:Project"
+		values = [ local.UserProjectTag ]
     }
 }
 
