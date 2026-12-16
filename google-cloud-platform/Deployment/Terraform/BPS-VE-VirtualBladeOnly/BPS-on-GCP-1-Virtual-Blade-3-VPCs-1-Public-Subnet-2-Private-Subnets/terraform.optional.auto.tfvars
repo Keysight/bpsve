@@ -1,5 +1,7 @@
 # AgentMachineType = "c2-standard-8"
-# PublicFirewallRuleSourceIpRanges = [ "1.1.1.1/32" ]
+# Private1VpcNetworkMtu = 1460
+# Private2VpcNetworkMtu = 1460
+# PublicFirewallRuleSourceIpRanges = [ "0.0.0.0/0" ]
 # RegionName = "us-central1"
 # UserEmailTag = "terraform@example.com"
 # UserLoginTag = "terraform"

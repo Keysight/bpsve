@@ -4,13 +4,17 @@ data "cloudinit_config" "init_cli" {
 	part {
 		content_type = "text/cloud-config"
 		content = templatefile("cloud-init.yml", {
-			File1Content : local.File1Content
-			File1Name : local.File1Name
-			File2Content : local.File2Content
-			File2Name : local.File2Name
-			File3Content : local.File3Content
-			File3Name : local.File3Name
-			UserName: local.AppUserName
+			Agent1Eth0PrivateIpAddress = local.Agent1Eth0PrivateIpAddress
+			AppAdminUserName = local.AppAdminUserName
+			File1Content = local.File1Content
+			File1Name = local.File1Name
+			File2Content = local.File2Content
+			File2Name = local.File2Name
+			File3Content = local.File3Content
+			File3Name = local.File3Name
+			File4Content = local.File4Content
+			File4Name = local.File4Name
+			UserName = local.AppUserName
 		})
 	}
 }
@@ -49,8 +53,4 @@ data "google_compute_subnetwork" "PublicSubnet" {
 
 data "google_compute_network" "PublicVpcNetwork" {
 	name = local.PublicVpcNetworkName
-}
-
-data "http" "ip" {
-	url = "https://ifconfig.me/ip"
 }

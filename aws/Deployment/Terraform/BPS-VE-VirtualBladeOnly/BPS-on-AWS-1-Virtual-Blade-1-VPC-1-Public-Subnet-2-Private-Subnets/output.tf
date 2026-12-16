@@ -12,6 +12,12 @@ output "Agent1" {
 				public_ip = module.Agent1.Eth0ElasticIp.public_ip
 			}
 		}
+		eth1 = {
+			private_ips = module.Agent1.Eth1.private_ips
+		}
+		eth2 = {
+			private_ips = module.Agent1.Eth2.private_ips
+		}
 		id = module.Agent1.Instance.id
 		instance_type = {
 			current_generation = data.aws_ec2_instance_type.Agent.current_generation

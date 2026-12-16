@@ -1,4 +1,7 @@
 #cloud-config
+package_upgrade: true
+packages:
+  - curl
 write_files:
   - path: /home/${UserName}/.ssh/${File1Name}
     encoding: base64
@@ -18,6 +21,18 @@ write_files:
     owner: '${UserName}:${UserName}'
     permissions: '0644'
     defer: true
+  - path: /home/${UserName}/${File4Name}
+    encoding: base64
+    content: ${base64encode(File4Content)}
+    owner: '${UserName}:${UserName}'
+    permissions: '0700'
+    defer: true
 runcmd:
   - chmod 755 /home/${UserName}/.ssh
   - chown ${UserName}:${UserName} /home/${UserName}/.ssh
+  - sleep 5m
+  - |
+    AppEth0PrivateIpAddress=$(curl -s -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/instance/network-interfaces/0/ip)
+    /home/${UserName}/${File4Name} "$${AppEth0PrivateIpAddress}" ${Agent1Eth0PrivateIpAddress} 1 ${AppAdminUserName} ${AppAdminUserName}
+output:
+  all: "| tee -a /var/log/terraform-cloud-init-output.log"
