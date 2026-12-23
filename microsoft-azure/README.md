@@ -20,61 +20,60 @@ Before you deploy this Custom ARM template, we recommend that you become familia
 
 
 ## Supported Instance Types
-Only the following instance sizes are supported for both BreakingPoint VE Virtual Controller and Virtual Blade:
-- `Standard_E8_v4`
-- `Standard_E16_v4`
+The ARM templates allow the following VM sizes for both the BreakingPoint VE Virtual Controller and Virtual Blade (the default is `Standard_E8s_v5`):
+- `Standard_E8s_v5`
+- `Standard_E16s_v5`
 
-  
-Following is an explanation of the configuration templates that we provide: 
-
-## Deployment
-### Azure CLI
-Since BPS-VE is not posted in the Microsoft Azure Marketplace we rely on sharing the Virtual Controller and Virtual Blade with you using Public Blobs.
-This folder contains a bash script that you should run from your own Linux box. 
-Prerequisites include having an Azure subscription and a destination resource group (including a destination storage account name). 
-
-The script needs to be executed as following:
-  ```
-  ./BreakingPoint_Prepare_VMImages_Azure_CLI_Script.bash <destination-resource-group-name> <destination-storage-account-name>
-  ```
-
-This will copy the blobs from our account to yours and it will create a Azure Image with the Virtual Controller and Virtual Blade that you may use in your further testing (and in the ARM templates). 
-
-### AzureResourceManager
-Contains two folders: 
-- BPS
-    - Contains ARM templates for deployment of the Virtual Controller and Virtual Blade together
-    - The templates are sepparated between three types of use cases:
-        - Add-on Use Case - a type of deployment that takes advantage of an existing environment (e.g. an existing VPC, subnets, firewalls etc)
-        - Demo Use Case - a type of deployment that deploys a full environment (including VPC, subnets, firewalls etc)
-        - Fortinet DUT - a custom template for deployment of a BPS-VE setup and a Fortinet Instance (an instance reference needs to be added for this template to work)
-        - Microsoft ALB - a custom template for deployment of a BPS-VE setup and a Microsoft Instance (an instance reference needs to be added for this template to work)
-        - 1 / 2 / 4 / 8 / 12 number of Virtual Blades inside the configuration
-- NP
-    - Contains ARM templates for deployment of the Virtual Blade only
-    - The templates are sepparated between three types of use cases:
-        - Add-on Use Case - a type of deployment that takes advantage of an existing environment (e.g. an existing VPC, subnets, firewalls etc)
-        - Demo Use Case - a type of deployment that deploys a full environment (including VPC, subnets, firewalls etc)
-
-Please open the Cloud Shell under your Azure subscription. 
-The following command should be executed to run a deployment: 
-  ```
-  az deployment group create --name DEPLOYMENY-NAME --resource-group RESOURCE-GROUP-NAME --template-file BPS_on_Azure_1-vBlade_Add-On_Use_Case_ARM_Template.json --parameters PARAMETERS-FILE.json
-  ```
+The `Gen2` templates (see below) require a VM size that supports Hyper-V Generation 2. You can check this with:
+```bash
+az vm list-skus --location eastus --size Standard_E8s_v5 \
+  --query "[0].capabilities[?name=='HyperVGenerations'].value" -o tsv
+```
+The result should be `V1,V2`.
 
 ## <img src="https://upload.wikimedia.org/wikipedia/commons/a/a8/Microsoft_Azure_Logo.svg" alt="Azure Logo" width="150"/> Microsoft Azure
 
 ### Subscription Requirement
 
-Before deploying BreakingPoint Virtual Edition, ensure that you have subscribed to the product in the Azure Marketplace. The product will be available under the BreakingPoint Virtual Edition category. Subscribing to the product is a prerequisite for deployment.
+Before deploying BreakingPoint Virtual Edition, ensure that you have subscribed to the product in the Azure Marketplace. The product is available under the BreakingPoint Virtual Edition category. Subscribing to the product is a prerequisite for deployment.
 
 ---
 
 ### 🚀 Deployment
 
-Starting with version **11.00**, BreakingPoint Virtual Edition Virtual Controller and Virtual Blade will be available under the BreakingPoint Virtual Edition product in the Azure Marketplace.
+Starting with version **11.00**, BreakingPoint Virtual Edition Virtual Controller and Virtual Blade are available under the BreakingPoint Virtual Edition product in the Azure Marketplace. Current release: **27.0.0**.
 
 This product contains both the Virtual Controller and Virtual Blade as part of the product subscription.
+
+The images are referenced by the templates as follows:
+
+| Item | Value |
+|---|---|
+| Publisher | `keysight-technologies-ixvm` |
+| Offer | `keysight-breakingpoint-virtual-edition` |
+| Virtual Blade SKU (Gen1 / Gen2) | `keysight-breakingpoint-ve-virtual-blade-27-0` / `keysight-breakingpoint-ve-virtual-blade-gen2-27-0` |
+| Virtual Controller SKU (Gen1 / Gen2) | `keysight-breakingpoint-ve-virtual-controller-27-0` / `keysight-breakingpoint-ve-virtual-controller-gen2-27-0` |
+| Image version | `27.0.4` |
+
+To list the SKUs and versions currently published (for example from Azure Cloud Shell):
+```bash
+az vm image list-skus --location eastus \
+  --publisher keysight-technologies-ixvm \
+  --offer keysight-breakingpoint-virtual-edition \
+  --query "[].name" -o tsv
+
+az vm image list --all --location eastus \
+  --publisher keysight-technologies-ixvm \
+  --offer keysight-breakingpoint-virtual-edition \
+  --sku keysight-breakingpoint-ve-virtual-blade-27-0 \
+  --query "[].version" -o tsv
+```
+
+If the Marketplace terms were not accepted yet for your subscription:
+```bash
+az vm image terms accept --publisher keysight-technologies-ixvm \
+  --offer keysight-breakingpoint-virtual-edition --plan <sku>
+```
 
 ---
 
@@ -86,3 +85,29 @@ Before you begin, ensure you have the following:
 - **BreakingPoint VE License**: Ensure you have a valid license for BreakingPoint Virtual Edition.
 
 ---
+
+### 📦 Azure Resource Manager (ARM) templates
+
+Located in `Deployment/AzureResourceManager/BPS-VE-FullDeployment`. They deploy the Virtual Controller and a Virtual Blade together and come in two use cases, each in a Gen1 and a Gen2 variant:
+
+| Template | Use case |
+|---|---|
+| `AZURE-1-Virtual-Blade-Demo-Use-Case-ARM-Template.json` | Demo - deploys a full environment (VNet, subnets, security groups, etc.), Gen1 images |
+| `AZURE-1-Virtual-Blade-Demo-Use-Case-Gen2-ARM-Template.json` | Demo, Gen2 images |
+| `AZURE-1-Virtual-Blade-Add-On-Use-Case-ARM-Template.json` | Add-On - takes advantage of an existing environment (existing VNet, subnets, etc.), Gen1 images |
+| `AZURE-1-Virtual-Blade-Add-On-Use-Case-Gen2-ARM-Template.json` | Add-On, Gen2 images |
+
+The Gen1 and Gen2 templates are identical except for the image SKUs (`...-27-0` versus `...-gen2-27-0`).
+
+The main parameters are `ImagePublisher`, `ImageOffer`, `BpsVirtualBladeImageSku`, `BpsVirtualBladeImageVersion`, `BpsVirtualControllerImageSku`, `BpsVirtualControllerImageVersion`, `BpsSystemControllerVmSize`, `BpsVirtualBladeVmSize`, `MgmtSecurityRuleSourceIpPrefix` and `AdminPassword` (no default; it must be provided). The Add-On template also takes the existing network (`VnetName`, `MgmtSubnetName`, `Test1SubnetName`, `Test2SubnetName`) and the Virtual Blade IP addresses.
+
+Open the Cloud Shell under your Azure subscription and run:
+```bash
+az deployment group create --name <DEPLOYMENT-NAME> --resource-group <RESOURCE-GROUP-NAME> \
+  --template-file AZURE-1-Virtual-Blade-Demo-Use-Case-ARM-Template.json \
+  --parameters AdminPassword='<PASSWORD>'
+```
+
+### 📦 Terraform
+
+Located in `Deployment/Terraform`, with `BPS-VE-FullDeployment` (Virtual Controller and Virtual Blade) and `BPS-VE-VirtualBladeOnly` (Virtual Blade only) variants. See the README in each folder.

@@ -10,7 +10,7 @@ We have 4 different folders:
 
 ### 🚀 Deployment
 
-Starting with version **11.00**, BreakingPoint Virtual Edition Virtual Controller and Virtual Blade are available on the GCP Marketplace here:
+Starting with version **11.00**, BreakingPoint Virtual Edition Virtual Controller and Virtual Blade are available on the GCP Marketplace here (current release: **27.0.0**):
 
 - [Keysight BreakingPoint Virtual Edition Marketplace](https://console.cloud.google.com/marketplace/product/keysight-public/keysight-breakingpoint-virtual-edition)
 
@@ -38,26 +38,32 @@ Located in `google-cloud-platform/Deployment/DeploymentManager`, these JINJA tem
 **Resources Created:**
 - 1x  Virtual Blade
 - 1x  Virtual Controller
-- A VPC network 
-- Subnet and firewall rules for SSH and test traffic
-- External IP address
+- VPC networks (management and two test networks), subnets and firewall rules
+- External IP addresses
 
-**Parameters (via schema):**
-- `project_id`: GCP project where resources will be deployed
-- `region`: GCP region for the deployment
-- `zone`: GCP zone for the VM
-- `vpc_name`: Name of the VPC network
-- `subnet_name`: Name of the subnet
-- `instance_name`: Name of the Virtual Blade VM
-- `machine_type`: GCP machine type (e.g., `n1-standard-4`)
-- `image_family`: Image family for the VM (e.g., custom BPS image)
-- `image_project`: Project hosting the image
-- `external_ip`: Boolean to assign an external IP
-- `network_tags`: Optional tags for firewall rules
+**Main parameters (see `GCP-1-Virtual-Blade-Demo-Use-Case.jinja.schema` for the full list and defaults):**
+- `GCP_REGION_NAME` / `GCP_ZONE_NAME`: region and zone of the deployment
+- `GCP_MGMT_VPC_NETWORK_NAME`, `GCP_MGMT_SUBNET_NAME`, `GCP_MGMT_SUBNET_IP_RANGE`: management network
+- `GCP_TEST1_*` / `GCP_TEST2_*`: the two test networks, subnets, subnet ranges and firewall rules
+- `GCP_VCONTROLLER_INSTANCE_NAME`, `GCP_VCONTROLLER_MACHINE_TYPE`: Virtual Controller (default `n1-standard-4`)
+- `GCP_VBLADE_INSTANCE_NAME`, `GCP_VBLADE_MACHINE_TYPE`: Virtual Blade (default `c2-standard-8`)
+- `GCP_VBLADE_IFACE_ETH0/1/2_PRIVATE_IP_ADDRESS`: Virtual Blade interface addresses
+- `GCP_OWNER_TAG`, `GCP_PROJECT_TAG`, `GCP_OPTIONS_TAG`: labels
 
+**Images:** the images are set in the template and are public in the `keysight-public` project:
+- `projects/keysight-public/global/images/keysight-breakingpoint-virtual-controller-27-0-22-3`
+- `projects/keysight-public/global/images/keysight-breakingpoint-virtual-blade-27-0-22-3`
+
+To list the images currently published:
+```bash
+gcloud compute images list --project=keysight-public --no-standard-images \
+  --filter="name~keysight-breakingpoint" \
+  --format="table(name,family,creationTimestamp.date(),status)" \
+  --sort-by=~creationTimestamp
+```
 
 1. **Open Cloud Shell** in the Google Cloud Console.
-2. **Upload your files** or create them using `nano` or `vim`.
+2. **Upload the `.jinja` and `.jinja.schema` files** (or create them using `nano` or `vim`).
 3. **Run the deployment command**:
 
 ```bash
@@ -71,22 +77,21 @@ gcloud deployment-manager deployments create GCP-1-Virtual-Blade-Demo-Use-Case -
 - 1x  Virtual Blade
 - 1x  Virtual Controller
 - Firewall rules (if needed)
-- Attaches to an existing VPC and subnet
+- Attaches to an existing VPC and subnets
 
-**Parameters (via schema):**
-- `project_id`: GCP project ID
-- `zone`: Zone for the new Virtual Blade
-- `instance_name`: Name of the new Virtual Blade instance
-- `vpc_name`: Existing VPC network name
-- `subnet_name`: Existing subnet name
-- `machine_type`: Machine type for the VM
-- `image_family`: Image family for the Virtual Blade
-- `image_project`: Project hosting the image
-- `external_ip`: Boolean to assign an external IP
-- `network_tags`: Optional tags for firewall rules
+**Main parameters (see `GCP-1-Virtual-Blade-Add-On-Use-Case.jinja.schema` for the full list and defaults):**
+- `GCP_REGION_NAME` / `GCP_ZONE_NAME`: region and zone of the deployment
+- `GCP_MGMT_VPC_NETWORK_NAME`, `GCP_MGMT_SUBNET_NAME`: existing management network
+- `GCP_TEST1_*` / `GCP_TEST2_*`: existing test networks and subnets, and the firewall rules to create
+- `GCP_VCONTROLLER_INSTANCE_NAME`, `GCP_VCONTROLLER_MACHINE_TYPE`: Virtual Controller (default `n1-standard-4`)
+- `GCP_VBLADE_INSTANCE_NAME`, `GCP_VBLADE_MACHINE_TYPE`: Virtual Blade (default `c2-standard-8`)
+- `GCP_VBLADE_IFACE_ETH0/1/2_PRIVATE_IP_ADDRESS`: Virtual Blade interface addresses
+- `GCP_OWNER_TAG`, `GCP_PROJECT_TAG`, `GCP_OPTIONS_TAG`: labels
+
+**Images:** same as for the Demo use case (`keysight-breakingpoint-virtual-{controller,blade}-27-0-22-3` in the `keysight-public` project).
 
 1. **Open Cloud Shell** in the Google Cloud Console.
-2. **Upload your files** or create them using `nano` or `vim`.
+2. **Upload the `.jinja` and `.jinja.schema` files** (or create them using `nano` or `vim`).
 3. **Run the deployment command**:
 
 ```bash

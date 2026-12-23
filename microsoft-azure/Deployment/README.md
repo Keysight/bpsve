@@ -4,7 +4,6 @@
 ### 📦 Contents
 - `AzureResourceManager/` – ARM templates for deploying BreakingPoint VE resources
 - `Terraform/` – Terraform templates for infrastructure automation
-- `Azure CLI/` – Scripts for VM image preparation and resource setup
 
 ---
 
