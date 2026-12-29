@@ -26,7 +26,7 @@ AppMachineType must be one of the following types:
 
 variable "Private1VpcNetworkMtu" {
 	default = 1460
-	description = "Maxium Transmission Unit associated with the first private vpc network"
+	description = "Maximum Transmission Unit associated with the first private vpc network"
 	type = number
 	validation {
 		condition = contains([1460, 1500, 8896], var.Private1VpcNetworkMtu)
@@ -39,7 +39,7 @@ Private1VpcNetworkMtu must be one of the following values:
 
 variable "Private2VpcNetworkMtu" {
 	default = 1460
-	description = "Maxium Transmission Unit associated with the second private vpc network"
+	description = "Maximum Transmission Unit associated with the second private vpc network"
 	type = number
 	validation {
 		condition = contains([1460, 1500, 8896], var.Private2VpcNetworkMtu)

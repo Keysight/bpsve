@@ -7,7 +7,7 @@ Starting with version **26.0.0**, BreakingPoint VE Virtual Controller and Virtua
 - [Virtual Controller](https://aws.amazon.com/marketplace/pp/prodview-4s5ym3tp4h3no)
 - [Virtual Blade](https://aws.amazon.com/marketplace/pp/prodview-jlz7x47qr4m4c)
 
-The BreakingPoint VE product is split between the two above VMs. Please make sure that you subscript to both of them before moving forward. 
+The BreakingPoint VE product is split between the two above VMs. Please make sure that you subscribe to both of them before moving forward. 
 
 ---
 #### 🔧 Prerequisites

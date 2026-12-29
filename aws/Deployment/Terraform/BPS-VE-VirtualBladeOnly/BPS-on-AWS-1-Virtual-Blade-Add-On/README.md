@@ -8,7 +8,7 @@ This deployment creates resources that will be attached to an existing network t
 terraform.required.auto.tfvars
 ```
 You **MUST** uncomment all lines in this file and replace values to match your particular environment.  
-Otherwise, Terraform will prompt the user to supply input arguents via cli.
+Otherwise, Terraform will prompt the user to supply input arguments via cli.
 
 ## Optional Variables
 ```

@@ -31,7 +31,7 @@ Starting with version **11.00**, BreakingPoint VE Virtual Controller and Virtual
 - [Virtual Controller](https://aws.amazon.com/marketplace/pp/prodview-4s5ym3tp4h3no)
 - [Virtual Blade](https://aws.amazon.com/marketplace/pp/prodview-jlz7x47qr4m4c)
 
-The BreakingPoint VE product is split between the two above VMs. Please make sure that you subscript to both of them before moving forward. 
+The BreakingPoint VE product is split between the two above VMs. Please make sure that you subscribe to both of them before moving forward. 
 
 ---
 #### 🔧 Prerequisites
@@ -149,7 +149,7 @@ terraform destroy -auto-approve
 ### 🔧 Configurations
 
 This folder contains several BPS-VE .bpt configurations that can be used on their respective instance sizes. 
-We have 4 different folders: 
+We have 3 different folders: 
 - C2-STANDARD-4
 - C2-STANDARD-8
 - C2-STANDARD-16

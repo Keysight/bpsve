@@ -14,7 +14,7 @@ variable "ClientSecret" {
 
 variable "ResourceProviderRegistrations" {
 	default = "core"
-	description = "Indicates whether or not to ignore registration of Azure Resource Providers due to insuffiencient permissions"
+	description = "Indicates whether or not to ignore registration of Azure Resource Providers due to insufficient permissions"
 	type = string
 }
 
