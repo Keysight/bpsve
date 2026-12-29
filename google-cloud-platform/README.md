@@ -3,7 +3,7 @@
 ### 🔧 Configuration
 
 This folder contains several BPS-VE .bpt configurations that can be used on their respective instance sizes. 
-We have 4 different folders: 
+We have 3 different folders: 
 - C2-STANDARD-4
 - C2-STANDARD-8
 - C2-STANDARD-16

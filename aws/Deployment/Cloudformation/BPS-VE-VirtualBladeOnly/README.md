@@ -41,7 +41,7 @@ Below is a guide for the available CloudFormation templates:
 **Location:**  
 `aws/Deployment/CloudFormation/NP/`
 
-This templates deploys the BPS-VE Virtual Blade **without** the Virtual Controller. This template can be used in case you need an extra Virtual Blade for your testing setup. This template **does not** attach the Virtual Blade to your Virtual Controller - you will need to do this step manually.
+This template deploys the BPS-VE Virtual Blade **without** the Virtual Controller. This template can be used in case you need an extra Virtual Blade for your testing setup. This template **does not** attach the Virtual Blade to your Virtual Controller - you will need to do this step manually.
 
 - **1x Virtual Blade**
 - **All required AWS infrastructure components**, including:

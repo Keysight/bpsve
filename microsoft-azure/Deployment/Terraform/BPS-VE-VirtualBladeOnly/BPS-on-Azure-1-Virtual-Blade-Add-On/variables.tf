@@ -12,17 +12,17 @@ AgentVmSize must be one of the following sizes:
 }
 
 variable "Private1SubnetName" {
-	description = "Subnet name assciated with the first private subnet"
+	description = "Subnet name associated with the first private subnet"
 	type = string
 }
 
 variable "Private2SubnetName" {
-	description = "Subnet name assciated with the second private subnet"
+	description = "Subnet name associated with the second private subnet"
 	type = string
 }
 
 variable "PublicSubnetName" {
-	description = "Subnet name assciated with the public subnet"
+	description = "Subnet name associated with the public subnet"
 	type = string
 }
 
@@ -56,6 +56,6 @@ variable "UserProjectTag" {
 }
 
 variable "VnetName" {
-	description = "Vnet name assciated with the virtual network"
+	description = "Vnet name associated with the virtual network"
 	type = string
 }

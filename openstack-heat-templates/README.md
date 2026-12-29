@@ -4,7 +4,7 @@
 
 Welcome to the GitHub repository for Keysight BreakingPoint VE deployment guide using OpenStack Heat Templates. 
 
-To start using BreakingPoint VE's Heat templates and yaml configuration, please refer the **README** files in each individual directory and decide on which template to start with from the below list.
+To start using BreakingPoint VE's Heat templates and yaml configuration, please refer to the **README** files in each individual directory and decide on which template to start with from the below list.
 
 ## Prerequisites
 
